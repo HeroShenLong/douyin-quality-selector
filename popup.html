@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抖音画质设置</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="quality-core.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <form id="settings" inert>
+    <header class="header">
+      <img class="mark" src="icons/48.png" alt="" width="42" height="42">
+      <h1>抖音画质</h1>
+      <label class="enable">
+        <span>自动切换</span>
+        <input class="visually-hidden" type="checkbox" name="enabled" role="switch" checked>
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <main>
+      <fieldset>
+        <legend>目标清晰度</legend>
+        <div class="modes">
+          <label class="choice mode">
+            <input class="visually-hidden" type="radio" name="target" value="highest" checked>
+            <span>最高可用</span>
+          </label>
+          <label class="choice mode">
+            <input class="visually-hidden" type="radio" name="target" value="smart">
+            <span>抖音智能</span>
+          </label>
+        </div>
+        <div class="resolutions">
+          <label class="choice"><input class="visually-hidden" type="radio" name="target" value="4K"><span>4K</span></label>
+          <label class="choice"><input class="visually-hidden" type="radio" name="target" value="2K"><span>2K</span></label>
+          <label class="choice"><input class="visually-hidden" type="radio" name="target" value="1080P"><span>1080P</span></label>
+          <label class="choice"><input class="visually-hidden" type="radio" name="target" value="960P"><span>960P</span></label>
+          <label class="choice"><input class="visually-hidden" type="radio" name="target" value="720P"><span>720P</span></label>
+          <label class="choice"><input class="visually-hidden" type="radio" name="target" value="540P"><span>540P</span></label>
+          <label class="choice"><input class="visually-hidden" type="radio" name="target" value="480P"><span>480P</span></label>
+          <label class="choice"><input class="visually-hidden" type="radio" name="target" value="360P"><span>360P</span></label>
+        </div>
+      </fieldset>
+
+      <section class="fallback">
+        <label for="fallback">目标档位缺失时</label>
+        <select id="fallback" name="fallback" aria-describedby="fallback-note" disabled>
+          <option value="lower">选低于目标的最高档位</option>
+          <option value="highest">选当前视频的最高画质</option>
+          <option value="smart">切换到抖音智能</option>
+          <option value="keep">保持播放器当前设置</option>
+        </select>
+        <p id="fallback-note">当前规则会为每条视频选择它提供的最高档位。</p>
+      </section>
+    </main>
+
+    <footer>
+      <span id="save-status" class="status" role="status">设置自动保存</span>
+      <button id="reset" type="button">恢复默认</button>
+    </footer>
+  </form>
+</body>
+</html>
